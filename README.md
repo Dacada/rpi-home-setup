@@ -245,9 +245,9 @@ The final state should be a single shared folder with all devices participating:
 
 - Connect laptop to a remote network (e.g. phone LTE)
 - Connect laptop to VPN
-- Check `ansible/playbooks/roles/reverse_proxy/defaults/main.yml` and test every listed domain from a browser
-
-Periodicity: Once a month.
+- Connect phone to VPN
+- Check `ansible/playbooks/roles/vpn/defaults/main.yml` and test every listed VPN IP via ping from laptop and from phone
+- Check `ansible/inventories/hosts` and test every listed LAN IP via ping from laptop and phone
 
 ## Backup
 

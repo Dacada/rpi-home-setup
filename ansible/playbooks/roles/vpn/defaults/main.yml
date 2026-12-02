@@ -18,7 +18,3 @@ wg_client_vpn_ip_admin_2: 10.69.42.34
 wg_household_subnet: 10.69.42.64/27
 wg_client_vpn_ip_household_1: 10.69.42.65
 wg_client_vpn_ip_household_2: 10.69.42.66
-
-# Automation (10.69.42.96/27)
-wg_automation_subnet: 10.69.42.96/27
-wg_client_vpn_ip_llm: 10.69.42.97
