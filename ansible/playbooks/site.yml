@@ -46,6 +46,7 @@
     ansible_python_interpreter: /usr/bin/python3
     wg_private_key_client: "{{ vpn.wg_private_key_tonic }}"
     wg_client_vpn_ip: "10.69.42.2"
+    wg_psk: "{{ vpn.wg_psk_tonic }}"
   vars_files:
     - ../vars/secrets.yml
   roles:
@@ -66,6 +67,7 @@
     ansible_python_interpreter: /usr/bin/python3
     wg_private_key_client: "{{ vpn.wg_private_key_haze }}"
     wg_client_vpn_ip: "10.69.42.3"
+    wg_psk: "{{ vpn.wg_psk_haze }}"
   vars_files:
     - ../vars/secrets.yml
   roles:

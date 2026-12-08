@@ -11,31 +11,37 @@ PostDown = iptables -t nat -D POSTROUTING -s {{ wg_admin_subnet }} -o {{ wg_netw
 [Peer]
 PublicKey = {{ vpn.wg_public_key_tonic }}
 AllowedIPs = {{ wg_client_vpn_ip_tonic }}/32
+PresharedKey = {{ vpn.wg_psk_tonic }}
 PersistentKeepalive = 25
 
 [Peer]
 PublicKey = {{ vpn.wg_public_key_haze }}
 AllowedIPs = {{ wg_client_vpn_ip_haze }}/32
+PresharedKey = {{ vpn.wg_psk_haze }}
 PersistentKeepalive = 25
 
 # Admin (10.69.42.32/27)
 [Peer]
 PublicKey = {{ vpn.wg_public_key_client_1 }}
 AllowedIPs = {{ wg_client_vpn_ip_admin_1 }}/32
+PresharedKey = {{ vpn.wg_psk_client_1 }}
 PersistentKeepalive = 25
 
 [Peer]
 PublicKey = {{ vpn.wg_public_key_client_2 }}
 AllowedIPs = {{ wg_client_vpn_ip_admin_2 }}/32
+PresharedKey = {{ vpn.wg_psk_client_2 }}
 PersistentKeepalive = 25
 
 # Household (10.69.42.64/27)
 [Peer]
 PublicKey = {{ vpn.wg_public_key_client_3 }}
 AllowedIPs = {{ wg_client_vpn_ip_household_1 }}/32
+PresharedKey = {{ vpn.wg_psk_client_3 }}
 PersistentKeepalive = 25
 
 [Peer]
 PublicKey = {{ vpn.wg_public_key_client_4 }}
 AllowedIPs = {{ wg_client_vpn_ip_household_2 }}/32
+PresharedKey = {{ vpn.wg_psk_client_4 }}
 PersistentKeepalive = 25

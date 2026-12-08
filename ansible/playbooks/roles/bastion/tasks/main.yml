@@ -1,4 +1,38 @@
 ---
+- name: Ensure deb822 repository dependencies are installed
+  ansible.builtin.apt:
+    name: python3-debian
+    state: present
+
+- name: Enable Debian Trixie backports
+  ansible.builtin.deb822_repository:
+    name: debian-backports
+    types:
+      - deb
+    uris:
+      - https://deb.debian.org/debian
+    suites:
+      - trixie-backports
+    components:
+      - main
+    signed_by: /usr/share/keyrings/debian-archive-keyring.gpg
+    state: present
+    enabled: true
+  register: backports_repo
+
+- name: Update APT cache after repository changes
+  ansible.builtin.apt:
+    update_cache: true
+  when: backports_repo.changed
+
+- name: Install OpenSSH server from backports
+  ansible.builtin.apt:
+    name: openssh-server
+    default_release: trixie-backports
+    state: latest
+    update_cache: true
+    cache_valid_time: 3600
+
 - name: Install fail2ban
   apt:
     name: fail2ban
@@ -30,6 +64,16 @@
     regexp: '^#?PermitRootLogin'
     line: 'PermitRootLogin no'
     backup: yes
+  notify: Restart SSH
+
+- name: Enforce hybrid post-quantum SSH key exchange
+  ansible.builtin.template:
+    src: post-quantum.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-post-quantum.conf
+    owner: root
+    group: root
+    mode: '0644'
+    validate: '/usr/sbin/sshd -t -f %s'
   notify: Restart SSH
 
 - name: Ensure fail2ban is enabled and running
